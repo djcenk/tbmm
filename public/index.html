@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TRT TBMM · Radyo Yayıncıları Canlı Yayın</title>
+  <meta name="description" content="TBMM Başkanı konuşmasının radyo kuruluşları için canlı ses yayını." />
+  <link rel="icon" href="/tbmm/logos/tbmm-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tbmm/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand-row">
+      <img class="logo-tbmm" src="/tbmm/logos/tbmm-logo.png" alt="Türkiye Büyük Millet Meclisi logosu" />
+      <div class="brand-copy">
+        <p class="eyebrow">Türkiye Büyük Millet Meclisi</p>
+        <h1>Radyo Yayıncıları Buluşması</h1>
+      </div>
+      <div class="brand-trt">
+        <img class="logo-trt" src="/tbmm/logos/trt-logo-red.svg" alt="TRT logosu" />
+        <img class="logo-radyo" src="/tbmm/logos/trt-radyo-logo-white.png" alt="TRT Radyo logosu" />
+        <img class="logo-haber" src="/tbmm/logos/trt-haber-logo.svg" alt="TRT Haber logosu" />
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="player-card" aria-labelledby="player-title">
+      <div class="player-head">
+        <div>
+          <p class="kicker">Canlı ses yayını</p>
+          <h2 id="player-title">TBMM Başkanı konuşması</h2>
+        </div>
+        <div class="status-pill" id="statusPill" data-state="idle">
+          <span class="dot"></span>
+          <span id="statusText">Hazır</span>
+        </div>
+      </div>
+
+      <div class="stage">
+        <button class="play-btn" id="playBtn" type="button" aria-pressed="false" aria-label="Yayını başlat">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+        </button>
+        <div class="stage-copy">
+          <p class="stage-label" id="stageLabel">Yayını başlatmak için dokunun</p>
+          <p class="stage-sub">Tarayıcı canlı HLS sesini doğrudan çalar. Radyo otomasyonu için aşağıdaki yayın adresini kullanın.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="volume">
+          <span>Ses</span>
+          <input id="volume" type="range" min="0" max="1" step="0.01" value="1" />
+        </label>
+        <button class="ghost-btn" id="muteBtn" type="button">Sesi kapat</button>
+      </div>
+
+      <audio id="audio" preload="none" playsinline></audio>
+    </section>
+
+    <aside class="info-card">
+      <h2>Yayın bilgisi</h2>
+      <p class="lead">Değerli Radyo Yayıncımız,</p>
+      <p>TBMM Başkanı Sayın Numan Kurtulmuş’un himayelerinde düzenlenen Radyo Yayıncıları Buluşması, 24 Aralık 2026 Perşembe günü saat 12.30’da TBMM Tören Salonu’nda başlayacaktır.</p>
+      <p>TBMM Başkanı Sayın Numan Kurtulmuş’un konuşmasının 13.15–13.30 arasında başlaması planlanmaktadır. Konuşmanın radyonuzdan canlı yayınlanması hususunda desteğinizi rica ederiz.</p>
+      <p>Radyo kuruluşlarımız, programın canlı ses yayınına aşağıdaki bağlantı üzerinden erişebilecektir.</p>
+
+      <div class="stream-box">
+        <span class="stream-label">Canlı yayın adresi</span>
+        <code id="streamUrl">https://tv-trthaber8.medya.trt.com.tr/master.m3u8</code>
+        <button class="copy-btn" id="copyBtn" type="button">Adresi kopyala</button>
+      </div>
+
+      <dl class="facts">
+        <div>
+          <dt>Tarih</dt>
+          <dd>24 Aralık 2026, Perşembe</dd>
+        </div>
+        <div>
+          <dt>Program</dt>
+          <dd>12.30 · TBMM Tören Salonu</dd>
+        </div>
+        <div>
+          <dt>Konuşma</dt>
+          <dd>13.15–13.30</dd>
+        </div>
+        <div>
+          <dt>Kaynak</dt>
+          <dd>HLS · AAC 128 kb/s</dd>
+        </div>
+      </dl>
+
+      <div class="sat">
+        <h3>TÜRKSAT 3A (42E)</h3>
+        <ul>
+          <li><span>Frekans</span><strong>11478.25 MHz (V)</strong></li>
+          <li><span>Symbol Rate</span><strong>6800</strong></li>
+          <li><span>Polarizasyon</span><strong>Vertical (Dikey)</strong></li>
+          <li><span>FEC</span><strong>3/4</strong></li>
+        </ul>
+      </div>
+
+      <p class="signoff">İyi yayınlar dileriz.</p>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <p>Bu sayfa radyo kuruluşlarının canlı yayını dinlemesi ve yayın adresini alması içindir.</p>
+  </footer>
+
+  <script src="/tbmm/vendor/hls.min.js"></script>
+  <script src="/tbmm/player.js"></script>
+</body>
+</html>
