@@ -1,0 +1,10 @@
+{
+  "name": "tbmm",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TBMM radio publishers live player",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

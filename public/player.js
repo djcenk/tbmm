@@ -165,4 +165,48 @@
 
   probePlaylist();
   setInterval(probePlaylist, 15000);
+
+  var visitorEl = document.getElementById("visitorCount");
+  var presenceUrl = location.pathname.indexOf("/tbmm") === 0 ? "/tbmm/api/presence" : "/api/presence";
+  var visitorId = "";
+  try {
+    visitorId = sessionStorage.getItem("tbmmVisitorId") || "";
+  } catch (_err) {}
+  if (!visitorId) {
+    visitorId = "v" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    try { sessionStorage.setItem("tbmmVisitorId", visitorId); } catch (_err) {}
+  }
+
+  function renderVisitors(count) {
+    if (!visitorEl) return;
+    if (typeof count !== "number" || !isFinite(count) || count < 0) {
+      visitorEl.textContent = "Şu an bu sayfada: — kişi";
+      return;
+    }
+    visitorEl.textContent = "Şu an bu sayfada: " + count + " kişi";
+  }
+
+  function heartbeat(leave) {
+    var payload = JSON.stringify({ id: visitorId, leave: !!leave });
+    if (leave && navigator.sendBeacon) {
+      navigator.sendBeacon(presenceUrl, new Blob([payload], { type: "application/json" }));
+      return;
+    }
+    fetch(presenceUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: payload,
+      cache: "no-store",
+      keepalive: !!leave,
+    })
+      .then(function (res) { return res.ok ? res.json() : Promise.reject(); })
+      .then(function (data) { renderVisitors(data.count); })
+      .catch(function () {
+        if (!leave) renderVisitors(null);
+      });
+  }
+
+  heartbeat(false);
+  setInterval(function () { heartbeat(false); }, 8000);
+  window.addEventListener("pagehide", function () { heartbeat(true); });
 })();
