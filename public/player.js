@@ -132,6 +132,12 @@
     setPlayingUi(true);
     setStatus("playing", "Canlı yayında");
   });
+  audio.addEventListener("ended", function () {
+    wantPlay = false;
+    setPlayingUi(false);
+    setStatus("waiting", "Yayın henüz canlı değil");
+    stageLabel.textContent = "Yayını başlatmak için dokunun";
+  });
   audio.addEventListener("pause", function () {
     if (!wantPlay) setPlayingUi(false);
   });
